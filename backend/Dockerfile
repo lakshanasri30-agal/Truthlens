@@ -11,7 +11,12 @@ RUN pip install --no-cache-dir --default-timeout=120 -r requirements.txt
 
 COPY . .
 
-RUN mkdir -p /app/uploads /app/faiss_index /app/data
+ENV HF_HOME=/tmp/huggingface \
+    PYTHONUNBUFFERED=1 \
+    DATABASE_URL=sqlite:////app/data/truthlens.db
+
+RUN mkdir -p /app/uploads /app/faiss_index /app/data && \
+    chmod -R 777 /app/uploads /app/faiss_index /app/data
 
 EXPOSE 8000
 
