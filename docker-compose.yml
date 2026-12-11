@@ -1,0 +1,21 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: truthlens-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/faiss_index:/app/faiss_index
+      - truthlens_db:/app/data
+      - hf_cache:/root/.cache/huggingface
+    environment:
+      - DATABASE_URL=sqlite:////app/data/truthlens.db
+
+volumes:
+  truthlens_db:
+  hf_cache:

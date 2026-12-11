@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+truthlens.db
+uploads/*
+!uploads/.gitkeep
+faiss_index/
+.env
